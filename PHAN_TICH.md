@@ -12,13 +12,13 @@ Ngày 3 đến hết ngày 5 ứng với revenue[2:5]. Tổng quát lo = first_d
 | Ngày first_day đến last_day | revenue[first_day - 1:last_day] | prefix[last_day] - prefix[first_day - 1] |
 
 ## 3. Khoảng một ngày
-Mã cũ trừ cùng một phần tử khi first_day bằng last_day nên ra 0. Bản sửa với ngày 1 tính prefix[1] - prefix[0] = 42.
+Mã cũ trừ cùng một phần tử khi first_day bằng last_day nên ra 0. Bản sửa với ngày 1 tính prefix[1] - prefix[0] = 42 - 0 = 42. Với ngày 7, phép trừ là prefix[7] - prefix[6] = 393 - 346 = 47.
 
 ## 4. Giới hạn
 Với 1 <= first_day <= last_day <= n, cả first_day - 1 và last_day đều nằm trong [0, n]. Prefix dài n + 1, và khi first_day = 1 dùng prefix[0].
 
 ## 5. Vì sao chậm
-Dòng build_prefix(revenue) nằm trong vòng lặp câu hỏi. Với 20.000 ngày và 20.000 câu hỏi, mã cũ thực hiện khoảng 400 triệu phép cộng để dựng prefix. Bản sửa chỉ cần 20.000 phép cộng để dựng một lần, rồi mỗi câu hỏi dùng một phép trừ.
+Dòng build_prefix(revenue) nằm trong vòng lặp câu hỏi. Với 20.000 ngày và 20.000 câu hỏi, mã cũ thực hiện 20.000 × 20.000 = 400.000.000 phép cộng để dựng prefix. Bản sửa chỉ cần 20.000 phép cộng để dựng một lần, rồi dùng 20.000 phép trừ để trả lời.
 
 ## 6. Khi dữ liệu thay đổi
 Nếu doanh thu thay đổi sau khi dựng prefix thì prefix cũ không phản ánh thay đổi. Cần dựng lại hoặc cập nhật các phần tử cộng dồn bị ảnh hưởng trước khi trả lời.
